@@ -1,9 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
     const rawDataInput = document.getElementById('raw-data');
     const processBtn = document.getElementById('process-btn');
+    const clearBtn = document.getElementById('clear-btn');
     const formatRadios = document.getElementsByName('format');
     const tableHead = document.getElementById('table-head');
     const tableBody = document.getElementById('table-body');
+    const accountCounter = document.getElementById('account-counter');
+    const copyBtn = document.getElementById('copy-btn');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
 
     // Mapeo de columnas esperadas según el formato
     const headersF1 = [
@@ -34,14 +39,22 @@ document.addEventListener('DOMContentLoaded', () => {
         'ID'
     ];
 
-    const copyBtn = document.getElementById('copy-btn');
+    const headersF4 = [
+        'Email',
+        'Password',
+        'Backup Codes',
+        '2FA Google'
+    ];
+
     let currentParsedData = [];
     let currentFormat = '1';
+    let toastTimeout = null;
 
-    processBtn.addEventListener('click', () => {
+    function processData() {
         const rawText = rawDataInput.value;
         if (!rawText.trim()) {
-            alert('Por favor, ingresa los datos en crudo para procesar.');
+            showToast('Por favor, ingresa los datos en crudo para procesar ⚠️');
+            rawDataInput.focus();
             return;
         }
 
@@ -57,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const parsedData = parseData(rawText, selectedFormat);
             
             if (parsedData.length === 0) {
-                alert('No se detectaron cuentas. Revisa que el formato coincida con tu selección.');
+                showToast('No se detectaron cuentas. Revisa el formato seleccionado ⚠️');
                 return;
             }
 
@@ -68,13 +81,37 @@ document.addEventListener('DOMContentLoaded', () => {
             // Renderizar la tabla de previsualización
             renderTable(parsedData, selectedFormat);
             
-            // Mostrar botón de copiar
-            copyBtn.style.display = 'block';
+            // Actualizar contador y mostrar botón de copiar
+            accountCounter.innerHTML = `<i class='bx bx-user-check'></i> ${parsedData.length} ${parsedData.length === 1 ? 'cuenta' : 'cuentas'}`;
+            copyBtn.style.display = 'flex';
+            showToast('¡Datos procesados con éxito! ✨');
             
         } catch (error) {
             console.error(error);
-            alert('Error al procesar los datos. Revisa el formato.');
+            showToast('Error al procesar los datos. Revisa el formato ❌');
         }
+    }
+
+    processBtn.addEventListener('click', processData);
+
+    // Atajo Ctrl+Enter para procesar
+    rawDataInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault();
+            processData();
+        }
+    });
+
+    // Botón de limpiar
+    clearBtn.addEventListener('click', () => {
+        rawDataInput.value = '';
+        tableHead.innerHTML = '';
+        tableBody.innerHTML = '';
+        currentParsedData = [];
+        copyBtn.style.display = 'none';
+        accountCounter.innerHTML = `<i class='bx bx-user-check'></i> 0 cuentas`;
+        rawDataInput.focus();
+        showToast('Campos vaciados 🗑️');
     });
 
     copyBtn.addEventListener('click', async () => {
@@ -85,20 +122,44 @@ document.addEventListener('DOMContentLoaded', () => {
             const tsvString = generateTSV(currentParsedData, currentFormat);
             
             // Copiar al portapapeles
-            await navigator.clipboard.writeText(tsvString);
+            await copyToClipboard(tsvString);
             
             // Mostrar toast
-            showToast();
+            showToast('¡Copiado a Excel exitosamente! 📋');
         } catch (error) {
             console.error('Error al copiar:', error);
-            alert('No se pudo copiar al portapapeles.');
+            showToast('No se pudo copiar al portapapeles ❌');
         }
     });
 
-    let toastTimeout;
-    function showToast() {
-        const toast = document.getElementById('toast');
+    function copyToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text);
+        }
+        return new Promise((resolve, reject) => {
+            const tempArea = document.createElement('textarea');
+            tempArea.value = text;
+            tempArea.style.position = 'fixed';
+            tempArea.style.left = '-9999px';
+            tempArea.style.top = '0';
+            document.body.appendChild(tempArea);
+            tempArea.focus();
+            tempArea.select();
+            try {
+                const success = document.execCommand('copy');
+                tempArea.remove();
+                if (success) resolve();
+                else reject(new Error('execCommand falló'));
+            } catch (err) {
+                tempArea.remove();
+                reject(err);
+            }
+        });
+    }
+
+    function showToast(message = '¡Copiado a Excel exitosamente! 📋') {
         if (toast) {
+            if (toastMessage) toastMessage.textContent = message;
             toast.classList.add('show');
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
@@ -114,6 +175,8 @@ document.addEventListener('DOMContentLoaded', () => {
             return parseFormat2(text);
         } else if (format === '3') {
             return parseFormat3(text);
+        } else if (format === '4') {
+            return parseFormat4(text);
         }
         return [];
     }
@@ -314,6 +377,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function parseFormat4(text) {
+        // Formato 4 (Compras): Recibe filas de Excel de 7 columnas y conserva columnas 0 (Email), 2 (Password), 4 (Backup Codes) y 5 (2FA Google)
+        const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
+        if (lines.length === 0) return [];
+
+        return lines.map(line => {
+            let cols;
+            if (line.includes('\t')) {
+                cols = line.trim().split('\t').map(c => c.trim());
+            } else {
+                cols = line.trim().split(/\s{2,}/).map(c => c.trim());
+            }
+
+            return {
+                email: cols[0] || '[N/A]',
+                password: cols[2] || '[N/A]',
+                backupCodes: cols[4] || '[N/A]',
+                fa2: cols[5] || '[N/A]'
+            };
+        });
+    }
+
     function renderTable(data, format) {
         tableHead.innerHTML = '';
         tableBody.innerHTML = '';
@@ -323,8 +408,10 @@ document.addEventListener('DOMContentLoaded', () => {
             headers = headersF1;
         } else if (format === '2') {
             headers = headersF2;
-        } else {
+        } else if (format === '3') {
             headers = headersF3;
+        } else {
+            headers = headersF4;
         }
         
         headers.forEach(h => {
@@ -341,8 +428,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 values = [row.email, row.mailPass, row.dob, row.empty, row.psEmail, row.psPass, row.backupCodes, row.fa2];
             } else if (format === '2') {
                 values = [row.email, row.mailPass, row.dob, row.id, row.psEmail, row.psPass, row.backupCodes, row.fa2];
-            } else {
+            } else if (format === '3') {
                 values = [row.backupCodes, row.fa2, row.id];
+            } else {
+                values = [row.email, row.password, row.backupCodes, row.fa2];
             }
                 
             values.forEach(val => {
@@ -364,8 +453,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 rowValues = [row.email, row.mailPass, row.dob, row.empty, row.psEmail, row.psPass, row.backupCodes, row.fa2];
             } else if (format === '2') {
                 rowValues = [row.email, row.mailPass, row.dob, row.id, row.psEmail, row.psPass, row.backupCodes, row.fa2];
-            } else {
+            } else if (format === '3') {
                 rowValues = [row.backupCodes, row.fa2, row.id];
+            } else {
+                rowValues = [row.email, row.password, row.backupCodes, row.fa2];
             }
             return rowValues.join('\t');
         }).join('\n');

@@ -306,29 +306,6 @@ textarea::-webkit-scrollbar-corner {
     opacity: 1;
 }
 
-/* Footer links */
-.footer-nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    font-size: 0.9rem;
-}
-
-.footer-nav a {
-    color: var(--text-secondary);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    transition: color 0.2s ease;
-}
-
-.footer-nav a:hover {
-    color: #60a5fa;
-}
-
 /* Responsive */
 @media (max-width: 768px) {
     .format-selector {
