@@ -115,7 +115,12 @@
                     <div class="cache-box-item">
                         <div class="input-col-header">
                             <label for="cached-passwords"><i class='bx bx-shield-quarter'></i> Claves en uso</label>
-                            <span id="cached-passwords-count" class="stack-badge empty" title="Contraseñas usadas en el resultado actual">0</span>
+                            <div class="cache-header-actions">
+                                <button type="button" id="restore-passwords-btn" class="icon-mini-btn" title="Devolver estas contraseñas al cartucho" aria-label="Devolver contraseñas al cartucho" disabled>
+                                    <i class='bx bx-undo'></i>
+                                </button>
+                                <span id="cached-passwords-count" class="stack-badge empty" title="Contraseñas usadas en el resultado actual">0</span>
+                            </div>
                         </div>
                         <textarea id="cached-passwords" placeholder="Sin claves en caché..." readonly></textarea>
                     </div>
@@ -139,8 +144,9 @@
 
     <!-- Notificación Toast -->
     <div id="toast" class="toast-notification">
-        <i class='bx bx-check-circle' style="font-size: 1.25rem;"></i>
-        <span id="toast-message">¡Texto copiado al portapapeles exitosamente! 📋</span>
+        <i id="toast-icon" class='bx bx-check-circle' style="font-size: 1.2rem;"></i>
+        <span id="toast-message">¡Texto copiado al portapapeles exitosamente!</span>
+        <i id="toast-action-icon" class='bx bx-clipboard' style="font-size: 1.1rem;"></i>
     </div>
 
     <script src="script.js"></script>

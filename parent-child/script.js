@@ -18,10 +18,12 @@ function initParentChild() {
     const cachedPasswordsInput = document.getElementById('cached-passwords');
     const cachedEmailsCount = document.getElementById('cached-emails-count');
     const cachedPasswordsCount = document.getElementById('cached-passwords-count');
+    const restorePasswordsBtn = document.getElementById('restore-passwords-btn');
     const copyBtn = document.getElementById('copy-btn');
     const toast = document.getElementById('toast');
     const toastMessage = document.getElementById('toast-message');
-    const toastIcon = toast ? toast.querySelector('i') : null;
+    const toastIcon = document.getElementById('toast-icon');
+    const toastActionIcon = document.getElementById('toast-action-icon');
 
     const STACK_STORAGE_KEY = 'gamerLabParentChildPasswords';
     const DATE_PRESET_STORAGE_KEY = 'gamerLabParentChildDatePreset';
@@ -64,7 +66,7 @@ function initParentChild() {
             setActivePresetButton(days);
             localStorage.setItem(DATE_PRESET_STORAGE_KEY, String(days));
             childDateInput.value = calculateChildDate(days);
-            showToast(`Fecha ajustada (+${days} d): ${childDateInput.value} 📅`);
+            showToast(`Fecha ajustada (+${days} d): ${childDateInput.value}`, 'bx-calendar-event');
         });
     });
 
@@ -106,6 +108,9 @@ function initParentChild() {
     // 1c. Caché visible en uso (Correos y Claves ligadas al resultado actual)
     function renderCacheUI(cache) {
         const hasItems = Boolean(cache && Array.isArray(cache.accounts) && cache.accounts.length > 0);
+        if (restorePasswordsBtn) {
+            restorePasswordsBtn.disabled = !hasItems;
+        }
         if (!hasItems) {
             cachedEmailsInput.value = '';
             cachedPasswordsInput.value = '';
@@ -280,14 +285,14 @@ function initParentChild() {
     function processAccounts() {
         const rawText = rawInput.value;
         if (!rawText.trim()) {
-            showToast('Por favor pega los datos de las cuentas ⚠️', true);
+            showToast('Por favor pega los datos de las cuentas', 'bx-error', true);
             rawInput.focus();
             return;
         }
 
         const accounts = parseInputRows(rawText);
         if (accounts.length === 0) {
-            showToast('No se detectaron filas válidas de cuentas ⚠️', true);
+            showToast('No se detectaron filas válidas de cuentas', 'bx-error', true);
             return;
         }
 
@@ -306,7 +311,8 @@ function initParentChild() {
                 passwordStackInput.classList.add('stack-error');
                 passwordStackInput.focus();
                 showToast(
-                    `No hay contraseñas suficientes: necesitas ${accounts.length} y quedan ${stackPasswords.length} (faltan ${missing}) ⚠️`,
+                    `No hay contraseñas suficientes: necesitas ${accounts.length} y quedan ${stackPasswords.length} (faltan ${missing})`,
+                    'bx-error',
                     true
                 );
                 return;
@@ -362,9 +368,9 @@ function initParentChild() {
         updateCounter(accounts.length, formatType);
 
         if (reusedFromCache) {
-            showToast('Mismas cuentas detectadas: reacomodado sin gastar contraseñas del cartucho 🛡️');
+            showToast('Mismas cuentas detectadas: reacomodado sin gastar contraseñas del cartucho', 'bx-shield-quarter');
         } else {
-            showToast(`¡Texto formateado! Quedan ${remainingCount} contraseñas en el cartucho ✨`);
+            showToast(`¡Texto formateado! Quedan ${remainingCount} contraseñas en el cartucho`, 'bx-check-double');
         }
     }
 
@@ -390,16 +396,40 @@ function initParentChild() {
         }
     });
 
-    // 6. Botón de Limpiar (limpia cuentas, resultado y caché en uso; conserva el cartucho de contraseñas)
-    clearBtn.addEventListener('click', () => {
-        rawInput.value = '';
+    function clearOutputAndCache() {
         outputArea.value = '';
         copyBtn.style.display = 'none';
         accountCounter.innerHTML = `<i class='bx bx-user-check'></i> 0 cuentas`;
         saveActiveCache(null);
+    }
+
+    // 6. Botón de Limpiar (limpia cuentas, resultado y caché en uso; conserva el cartucho de contraseñas)
+    clearBtn.addEventListener('click', () => {
+        rawInput.value = '';
+        clearOutputAndCache();
         rawInput.focus();
-        showToast('Campos limpiados (cartucho conservado) 🗑️');
+        showToast('Campos limpiados (cartucho conservado)', 'bx-trash');
     });
+
+    // 6b. Botón de Devolver contraseñas en uso de regreso al cartucho (Deshacer)
+    if (restorePasswordsBtn) {
+        restorePasswordsBtn.addEventListener('click', () => {
+            if (!activeCache || !Array.isArray(activeCache.usedPasswords) || activeCache.usedPasswords.length === 0) {
+                return;
+            }
+
+            const returnedPasswords = activeCache.usedPasswords;
+            const currentStack = parsePasswordStack(passwordStackInput.value);
+            const restoredStack = [...returnedPasswords, ...currentStack];
+
+            passwordStackInput.value = restoredStack.join('\n');
+            savePasswordStack();
+            clearOutputAndCache();
+
+            const count = returnedPasswords.length;
+            showToast(`Se devolvieron ${count} ${count === 1 ? 'contraseña' : 'contraseñas'} al cartucho`, 'bx-undo');
+        });
+    }
 
     // Restaurar caché guardado tras definir updateCounter y renderCacheUI
     restoreActiveCache();
@@ -410,11 +440,11 @@ function initParentChild() {
 
         copyToClipboard(outputArea.value)
             .then(() => {
-                showToast('¡Texto copiado al portapapeles! 📋');
+                showToast('¡Texto copiado al portapapeles!', 'bx-clipboard');
             })
             .catch(err => {
                 console.error('Error al copiar:', err);
-                showToast('Error al copiar al portapapeles ❌');
+                showToast('Error al copiar al portapapeles', 'bx-x-circle', true);
             });
     });
 
@@ -445,12 +475,16 @@ function initParentChild() {
     }
 
     // 8. Toast notification
-    function showToast(message = '¡Texto copiado al portapapeles! 📋', isError = false) {
+    function showToast(message = '¡Texto copiado al portapapeles!', iconClass = 'bx-clipboard', isError = false) {
         if (!toast) return;
         toastMessage.textContent = message;
         toast.classList.toggle('toast-error', isError);
         if (toastIcon) {
             toastIcon.className = isError ? 'bx bx-error-circle' : 'bx bx-check-circle';
+        }
+        if (toastActionIcon) {
+            toastActionIcon.className = iconClass ? `bx ${iconClass}` : '';
+            toastActionIcon.style.display = iconClass ? 'inline-block' : 'none';
         }
         toast.classList.add('show');
         clearTimeout(toastTimeout);

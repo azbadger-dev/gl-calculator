@@ -160,6 +160,14 @@ h2 {
 
 .info-box strong {
     color: var(--text-white);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.info-box strong i {
+    font-size: 1.15rem;
+    color: var(--accent-crimson-bright);
 }
 
 /* Actions Header */

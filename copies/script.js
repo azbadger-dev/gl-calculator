@@ -7,6 +7,8 @@ function initCopies() {
     const addBtn = document.getElementById('add-copy-btn');
     const toast = document.getElementById('toast');
     const toastMessage = document.getElementById('toast-message');
+    const toastIcon = document.getElementById('toast-icon');
+    const toastActionIcon = document.getElementById('toast-action-icon');
 
     // Modales y sus controles
     const copyModal = document.getElementById('copy-modal');
@@ -67,13 +69,13 @@ function initCopies() {
                     copies = copies.filter(c => c.id !== id);
                     saveCopiesToStorage();
                     renderAllCopies();
-                    showToast('Copy eliminado 🗑️');
+                    showToast('Copy eliminado', 'bx-trash');
                 }, 300);
             } else {
                 copies = copies.filter(c => c.id !== id);
                 saveCopiesToStorage();
                 renderAllCopies();
-                showToast('Copy eliminado 🗑️');
+                showToast('Copy eliminado', 'bx-trash');
             }
 
             copyToDelete = null;
@@ -396,11 +398,11 @@ function initCopies() {
                     cardElement.classList.remove('copied-active');
                 }, 500);
 
-                showToast('¡Copiado al portapapeles! 📋');
+                showToast('¡Copiado al portapapeles!', 'bx-clipboard');
             })
             .catch((err) => {
                 console.error('Error al copiar al portapapeles:', err);
-                showToast('Error al copiar el texto ❌');
+                showToast('Error al copiar el texto', 'bx-x-circle', true);
             });
     }
 
@@ -468,7 +470,7 @@ function initCopies() {
         if (!text) {
             textInput.style.borderColor = 'var(--danger)';
             textInput.focus();
-            showToast('El texto del copy no puede estar vacío ⚠️');
+            showToast('El texto del copy no puede estar vacío', 'bx-error', true);
             setTimeout(() => {
                 textInput.style.borderColor = '';
             }, 2000);
@@ -485,7 +487,7 @@ function initCopies() {
             copies.unshift(newCopy);
             saveCopiesToStorage();
             renderAllCopies();
-            showToast('¡Copy añadido con éxito! ✨');
+            showToast('¡Copy añadido con éxito!', 'bx-check-double');
         } else {
             // Editar copy existente
             const copyIndex = copies.findIndex(c => c.id === editingCopyId);
@@ -494,7 +496,7 @@ function initCopies() {
                 copies[copyIndex].text = text;
                 saveCopiesToStorage();
                 renderAllCopies();
-                showToast('¡Copy actualizado! ✏️');
+                showToast('¡Copy actualizado!', 'bx-edit-alt');
             }
         }
 
@@ -517,14 +519,22 @@ function initCopies() {
     /* ========================================================
        TOAST DE NOTIFICACIÓN
        ======================================================== */
-    function showToast(message = '¡Copiado al portapapeles! 📋') {
+    function showToast(message = '¡Copiado al portapapeles!', iconClass = 'bx-clipboard', isError = false) {
         if (!toast) return;
         toastMessage.textContent = message;
+        toast.classList.toggle('toast-error', isError);
+        if (toastIcon) {
+            toastIcon.className = isError ? 'bx bx-error-circle' : 'bx bx-check-circle';
+        }
+        if (toastActionIcon) {
+            toastActionIcon.className = iconClass ? `bx ${iconClass}` : '';
+            toastActionIcon.style.display = iconClass ? 'inline-block' : 'none';
+        }
         toast.classList.add('show');
         clearTimeout(toastTimeout);
         toastTimeout = setTimeout(() => {
             toast.classList.remove('show');
-        }, 2800);
+        }, isError ? 3600 : 2800);
     }
 
     /* ========================================================

@@ -311,6 +311,15 @@
           transform: translateX(-50%) translateY(0);
           opacity: 1;
       }
+
+      .toast-notification.toast-error {
+          background: rgba(158, 8, 8, 0.96);
+          border-color: var(--accent-crimson-bright);
+      }
+
+      .toast-notification.toast-error i {
+          color: var(--text-white);
+      }
       
       /* Modales */
       .modal-overlay {
@@ -470,8 +479,9 @@
     
     <!-- Notificación Toast flotante -->
     <div id="toast" class="toast-notification">
-        <i class='bx bx-check-circle' style="font-size: 1.2rem;"></i>
-        <span id="toast-message">¡Copiado al portapapeles! 📋</span>
+        <i id="toast-icon" class='bx bx-check-circle' style="font-size: 1.2rem;"></i>
+        <span id="toast-message">¡Copiado al portapapeles!</span>
+        <i id="toast-action-icon" class='bx bx-clipboard' style="font-size: 1.1rem;"></i>
     </div>
 
     <!-- Modal para Crear / Editar Copy -->

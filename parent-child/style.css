@@ -194,7 +194,7 @@
 /* Grid dividido: Cuentas (izquierda) y Cartucho de contraseñas (derecha) */
 .pc-input-grid {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(150px, 1fr);
+    grid-template-columns: minmax(0, 5fr) minmax(185px, 1fr);
     gap: 1rem;
     margin-bottom: 1.25rem;
     align-items: stretch;
@@ -384,7 +384,7 @@ textarea::-webkit-scrollbar-corner {
 /* Grid dividido de resultado: Texto formateado (izquierda) y Caché visible 50/50 (derecha) */
 .pc-output-grid {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(150px, 1fr);
+    grid-template-columns: minmax(0, 5fr) minmax(185px, 1fr);
     gap: 1rem;
     margin-bottom: 1.25rem;
     height: 340px;
@@ -422,7 +422,57 @@ textarea::-webkit-scrollbar-corner {
 }
 
 .cache-box-item .input-col-header label {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.35px;
+}
+
+.cache-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+}
+
+.icon-mini-btn {
+    width: 24px;
+    height: 22px;
+    padding: 0;
+    border-radius: 6px;
+    border: 1px solid var(--border-default);
+    background-color: var(--surface-elevated);
+    color: var(--text-platinum);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--surface-specular);
+    transition: transform var(--duration-micro) var(--ease-cinematic),
+                background-color var(--duration-micro) ease,
+                border-color var(--duration-micro) ease,
+                color var(--duration-micro) ease,
+                opacity var(--duration-micro) ease;
+}
+
+.icon-mini-btn:hover:not(:disabled) {
+    background-color: var(--accent-crimson-tint);
+    border-color: var(--accent-crimson-border);
+    color: var(--accent-crimson-bright);
+    transform: translate3d(0, -1px, 0);
+}
+
+.icon-mini-btn:active:not(:disabled) {
+    transform: translate3d(0, 0, 0);
+}
+
+.icon-mini-btn:disabled {
+    background-color: var(--surface-recessed);
+    border-color: var(--border-subtle);
+    color: var(--text-muted);
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: none;
 }
 
 .cache-box-item textarea {

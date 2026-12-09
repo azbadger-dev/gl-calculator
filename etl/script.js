@@ -9,6 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const copyBtn = document.getElementById('copy-btn');
     const toast = document.getElementById('toast');
     const toastMessage = document.getElementById('toast-message');
+    const toastIcon = document.getElementById('toast-icon');
+    const toastActionIcon = document.getElementById('toast-action-icon');
 
     // Mapeo de columnas esperadas según el formato
     const headersF1 = [
@@ -53,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function processData() {
         const rawText = rawDataInput.value;
         if (!rawText.trim()) {
-            showToast('Por favor, ingresa los datos en crudo para procesar ⚠️');
+            showToast('Por favor, ingresa los datos en crudo para procesar', 'bx-error', true);
             rawDataInput.focus();
             return;
         }
@@ -70,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const parsedData = parseData(rawText, selectedFormat);
             
             if (parsedData.length === 0) {
-                showToast('No se detectaron cuentas. Revisa el formato seleccionado ⚠️');
+                showToast('No se detectaron cuentas. Revisa el formato seleccionado', 'bx-error', true);
                 return;
             }
 
@@ -84,11 +86,11 @@ document.addEventListener('DOMContentLoaded', () => {
             // Actualizar contador y mostrar botón de copiar
             accountCounter.innerHTML = `<i class='bx bx-user-check'></i> ${parsedData.length} ${parsedData.length === 1 ? 'cuenta' : 'cuentas'}`;
             copyBtn.style.display = 'flex';
-            showToast('¡Datos procesados con éxito! ✨');
+            showToast('¡Datos procesados con éxito!', 'bx-check-double');
             
         } catch (error) {
             console.error(error);
-            showToast('Error al procesar los datos. Revisa el formato ❌');
+            showToast('Error al procesar los datos. Revisa el formato', 'bx-x-circle', true);
         }
     }
 
@@ -111,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
         copyBtn.style.display = 'none';
         accountCounter.innerHTML = `<i class='bx bx-user-check'></i> 0 cuentas`;
         rawDataInput.focus();
-        showToast('Campos vaciados 🗑️');
+        showToast('Campos vaciados', 'bx-trash');
     });
 
     copyBtn.addEventListener('click', async () => {
@@ -125,10 +127,10 @@ document.addEventListener('DOMContentLoaded', () => {
             await copyToClipboard(tsvString);
             
             // Mostrar toast
-            showToast('¡Copiado a Excel exitosamente! 📋');
+            showToast('¡Copiado a Excel exitosamente!', 'bx-clipboard');
         } catch (error) {
             console.error('Error al copiar:', error);
-            showToast('No se pudo copiar al portapapeles ❌');
+            showToast('No se pudo copiar al portapapeles', 'bx-x-circle', true);
         }
     });
 
@@ -157,14 +159,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    function showToast(message = '¡Copiado a Excel exitosamente! 📋') {
+    function showToast(message = '¡Copiado a Excel exitosamente!', iconClass = 'bx-clipboard', isError = false) {
         if (toast) {
             if (toastMessage) toastMessage.textContent = message;
+            toast.classList.toggle('toast-error', isError);
+            if (toastIcon) {
+                toastIcon.className = isError ? 'bx bx-error-circle' : 'bx bx-check-circle';
+            }
+            if (toastActionIcon) {
+                toastActionIcon.className = iconClass ? `bx ${iconClass}` : '';
+                toastActionIcon.style.display = iconClass ? 'inline-block' : 'none';
+            }
             toast.classList.add('show');
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
                 toast.classList.remove('show');
-            }, 3000);
+            }, isError ? 4000 : 3000);
         }
     }
 

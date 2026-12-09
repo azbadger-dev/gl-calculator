@@ -315,6 +315,15 @@ tbody tr:last-child td {
     opacity: 1;
 }
 
+.toast-notification.toast-error {
+    background: rgba(158, 8, 8, 0.96);
+    border-color: var(--accent-crimson-bright);
+}
+
+.toast-notification.toast-error i {
+    color: var(--text-white);
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     .format-selector {
