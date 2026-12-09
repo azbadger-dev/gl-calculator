@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Copys Rápidos & Directorio</title>
-    <link rel="icon" type="image/webp" href="../assets/Icon-copy.png">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon-copies.svg">
     <link rel="stylesheet" href="../style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
@@ -24,35 +24,35 @@
           }
       }
 
-      /* Botón rectangular interactivo para cada Copy */
+      /* Botón rectangular interactivo para cada Copy (Card Elevada Mate) */
       .copy-card-btn {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          background: rgba(30, 41, 59, 0.45);
-          border: 1px solid var(--glass-border);
-          border-radius: 16px;
+          background: var(--surface-elevated);
+          border: 1px solid var(--border-default);
+          border-radius: 12px;
           padding: 0.9rem 1.15rem;
           min-height: 88px;
           cursor: pointer;
           position: relative;
-          transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+          transition: transform var(--duration-micro) var(--ease-cinematic),
+                      background-color var(--duration-micro) ease,
+                      border-color var(--duration-micro) ease;
           user-select: none;
           gap: 0.85rem;
-          backdrop-filter: blur(8px);
-          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+          box-shadow: var(--surface-specular), var(--shadow-matte);
           text-align: left;
       }
 
       .copy-card-btn:hover {
-          background: rgba(59, 130, 246, 0.14);
-          border-color: rgba(59, 130, 246, 0.45);
-          transform: translateY(-2px);
-          box-shadow: 0 8px 24px rgba(59, 130, 246, 0.22);
+          background: var(--surface-hover);
+          border-color: var(--border-hover);
+          transform: translate3d(0, -2px, 0);
       }
 
       .copy-card-btn:active {
-          transform: translateY(0) scale(0.985);
+          transform: translate3d(0, 0, 0) scale(0.985);
       }
 
       /* Tirador de arrastre (3 puntitos / rejilla vertical) */
@@ -60,20 +60,22 @@
           display: flex;
           align-items: center;
           justify-content: center;
-          color: var(--text-secondary);
+          color: var(--text-muted);
           cursor: grab;
-          font-size: 1.5rem;
+          font-size: 1.45rem;
           padding: 0.35rem 0.2rem;
-          transition: color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+          transition: color var(--duration-micro) ease,
+                      transform var(--duration-micro) var(--ease-cinematic),
+                      background-color var(--duration-micro) ease;
           flex-shrink: 0;
           user-select: none;
           border-radius: 6px;
       }
 
       .drag-handle:hover {
-          color: var(--text-primary);
-          background: rgba(255, 255, 255, 0.08);
-          transform: scale(1.15);
+          color: var(--text-white);
+          background: rgba(255, 255, 255, 0.06);
+          transform: scale(1.12);
       }
 
       .drag-handle:active {
@@ -82,50 +84,34 @@
 
       /* Estados durante el Drag and Drop */
       .copy-card-btn.dragging {
-          opacity: 0.35;
-          border: 1px dashed var(--primary-color) !important;
+          opacity: 0.38;
+          border: 1px dashed var(--accent-crimson-bright) !important;
           transform: scale(0.97);
-          box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
       }
 
       .copy-card-btn.drag-over-before {
-          border-left: 4px solid #60a5fa !important;
-          box-shadow: -6px 0 16px rgba(59, 130, 246, 0.45);
+          border-left: 4px solid var(--accent-crimson-bright) !important;
       }
 
       .copy-card-btn.drag-over-after {
-          border-right: 4px solid #60a5fa !important;
-          box-shadow: 6px 0 16px rgba(59, 130, 246, 0.45);
+          border-right: 4px solid var(--accent-crimson-bright) !important;
       }
 
       @media (max-width: 768px) {
           .copy-card-btn.drag-over-before {
-              border-left: 1px solid var(--glass-border) !important;
-              border-top: 4px solid #60a5fa !important;
-              box-shadow: 0 -6px 16px rgba(59, 130, 246, 0.45);
+              border-left: 1px solid var(--border-default) !important;
+              border-top: 4px solid var(--accent-crimson-bright) !important;
           }
           .copy-card-btn.drag-over-after {
-              border-right: 1px solid var(--glass-border) !important;
-              border-bottom: 4px solid #60a5fa !important;
-              box-shadow: 0 6px 16px rgba(59, 130, 246, 0.45);
+              border-right: 1px solid var(--border-default) !important;
+              border-bottom: 4px solid var(--accent-crimson-bright) !important;
           }
       }
 
       /* Animación de feedback táctil al copiar */
       .copy-card-btn.copied-active {
-          border-color: var(--success) !important;
-          background: rgba(16, 185, 129, 0.2) !important;
-          box-shadow: 0 0 20px rgba(16, 185, 129, 0.35) !important;
-          animation: copyPulse 0.5s ease;
-      }
-
-      @keyframes copyPulse {
-          0% {
-              box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-          }
-          70% {
-              box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
-          }
+          border-color: var(--accent-crimson-bright) !important;
+          background: var(--accent-crimson-tint) !important;
       }
 
       /* Zona izquierda: Nombre y previsualización del Copy */
@@ -182,39 +168,37 @@
       .card-mini-btn {
           width: 34px;
           height: 34px;
-          border-radius: 9px;
+          border-radius: 8px;
           display: flex;
           align-items: center;
           justify-content: center;
-          border: 1px solid var(--glass-border);
-          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid var(--border-default);
+          background: var(--surface-recessed);
           color: var(--text-secondary);
           cursor: pointer;
-          transition: all 0.2s ease;
-          font-size: 1.15rem;
+          box-shadow: var(--surface-specular);
+          transition: transform var(--duration-micro) var(--ease-cinematic),
+                      background-color var(--duration-micro) ease,
+                      border-color var(--duration-micro) ease,
+                      color var(--duration-micro) ease;
+          font-size: 1.1rem;
           padding: 0;
       }
 
       .card-mini-btn:hover {
-          transform: scale(1.1);
+          transform: scale(1.08);
       }
 
       .card-mini-btn.edit-btn:hover {
-          background: rgba(59, 130, 246, 0.3);
-          color: #60a5fa;
-          border-color: rgba(59, 130, 246, 0.5);
-      }
-
-      .card-mini-btn.delete-btn {
-          color: #f87171;
-          background: rgba(239, 68, 68, 0.12);
-          border-color: rgba(239, 68, 68, 0.25);
+          background: var(--surface-hover);
+          color: var(--text-white);
+          border-color: var(--border-hover);
       }
 
       .card-mini-btn.delete-btn:hover {
-          background: rgba(239, 68, 68, 0.3);
-          color: #ef4444;
-          border-color: rgba(239, 68, 68, 0.5);
+          background: var(--accent-crimson-tint);
+          color: var(--accent-crimson-bright);
+          border-color: var(--accent-crimson-border);
       }
 
       /* Estado vacío */
@@ -222,23 +206,23 @@
           grid-column: 1 / -1;
           text-align: center;
           padding: 3.5rem 1.5rem;
-          background: rgba(255, 255, 255, 0.02);
-          border: 2px dashed var(--glass-border);
-          border-radius: 20px;
+          background: var(--surface-recessed);
+          border: 1px dashed var(--border-default);
+          border-radius: 12px;
           color: var(--text-secondary);
+          box-shadow: var(--surface-specular);
       }
 
       .empty-copies-state .empty-state-icon {
-          font-size: 3.2rem;
+          font-size: 3rem;
           margin-bottom: 0.75rem;
-          color: var(--primary-color);
-          opacity: 0.8;
+          color: var(--text-muted);
           display: block;
       }
 
       .empty-copies-state h3 {
           font-size: 1.25rem;
-          color: var(--text-primary);
+          color: var(--text-white);
           margin-bottom: 0.5rem;
       }
 
@@ -252,64 +236,75 @@
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          padding: 1.25rem 2.25rem;
-          border-radius: 16px;
-          background-color: var(--primary-color);
-          color: #ffffff;
+          padding: 1.15rem 2.25rem;
+          border-radius: 8px;
+          background-color: var(--accent-crimson-deep);
+          color: var(--text-white);
           cursor: pointer;
-          border: none;
-          box-shadow: 0 4px 15px rgba(59, 130, 246, 0.35);
-          transition: all 0.3s ease;
+          border: 1px solid rgba(225, 29, 46, 0.45);
+          box-shadow: var(--surface-specular), var(--shadow-matte);
+          transition: transform var(--duration-micro) var(--ease-cinematic),
+                      background-color var(--duration-micro) ease,
+                      border-color var(--duration-micro) ease;
       }
 
       .empty-copies-btn:hover {
-          background-color: var(--primary-hover);
-          transform: translateY(-2px);
-          box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+          background-color: #B80A0A;
+          border-color: rgba(225, 29, 46, 0.72);
+          transform: translate3d(0, -2px, 0);
+      }
+
+      .empty-copies-btn:active {
+          background-color: #850707;
+          transform: translate3d(0, 0, 0);
       }
 
       .empty-copies-btn i {
-          font-size: 2.4rem;
-          color: #ffffff;
+          font-size: 2.25rem;
+          color: var(--text-white);
           line-height: 1;
           margin-bottom: 0.4rem;
-          transition: transform 0.25s ease;
+          transition: transform var(--duration-micro) var(--ease-cinematic);
           display: block;
       }
 
       .empty-copies-btn:hover i {
-          transform: scale(1.1);
+          transform: scale(1.08);
       }
 
       .empty-copies-btn span {
-          font-size: 1rem;
-          font-weight: 500;
-          color: #ffffff;
+          font-size: 0.98rem;
+          font-weight: 600;
+          color: var(--text-white);
           display: block;
       }
       
       /* Toast notification */
       .toast-notification {
           position: fixed;
-          bottom: 30px;
+          bottom: 28px;
           left: 50%;
-          transform: translateX(-50%) translateY(100px);
-          background: rgba(16, 185, 129, 0.95);
-          color: white;
-          padding: 0.75rem 1.75rem;
-          border-radius: 50px;
+          transform: translateX(-50%) translateY(90px);
+          background: var(--surface-deep-focus);
+          color: var(--text-white);
+          padding: 0.75rem 1.5rem;
+          border-radius: 999px;
           font-weight: 500;
-          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+          box-shadow: var(--surface-specular), var(--shadow-matte-lg);
           opacity: 0;
-          transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+          transition: transform var(--duration-major) var(--ease-spring),
+                      opacity var(--duration-micro) ease;
           z-index: 3000;
-          backdrop-filter: blur(8px);
-          border: 1px solid rgba(255, 255, 255, 0.25);
+          border: 1px solid var(--accent-crimson-border);
           pointer-events: none;
-          font-size: 0.95rem;
+          font-size: 0.92rem;
           display: flex;
           align-items: center;
           gap: 0.5rem;
+      }
+
+      .toast-notification i {
+          color: var(--accent-crimson-bright);
       }
 
       .toast-notification.show {
@@ -324,15 +319,14 @@
           left: 0;
           width: 100vw;
           height: 100vh;
-          background: rgba(15, 23, 42, 0.75);
-          backdrop-filter: blur(8px);
+          background: rgba(11, 11, 13, 0.84);
           display: flex;
           justify-content: center;
           align-items: center;
           z-index: 2000;
           opacity: 0;
           pointer-events: none;
-          transition: all 0.3s ease;
+          transition: opacity var(--duration-micro) ease;
           padding: 1rem;
       }
 
@@ -343,12 +337,12 @@
 
       .modal-content {
           padding: 2rem;
-          border-radius: 20px;
+          border-radius: 14px;
           text-align: center;
           max-width: 420px;
           width: 100%;
-          transform: scale(0.92);
-          transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+          transform: scale(0.94);
+          transition: transform var(--duration-major) var(--ease-spring);
       }
 
       .modal-overlay.show .modal-content {
@@ -357,8 +351,8 @@
 
       .modal-content h3 {
           margin-bottom: 0.5rem;
-          font-size: 1.45rem;
-          color: var(--text-primary);
+          font-size: 1.4rem;
+          color: var(--text-white);
       }
 
       .modal-content p.modal-desc {
@@ -375,12 +369,13 @@
       }
 
       .delete-btn-style {
-          background-color: var(--danger) !important;
-          box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+          background-color: var(--accent-crimson-deep) !important;
+          border-color: rgba(225, 29, 46, 0.45) !important;
       }
 
       .delete-btn-style:hover {
-          background-color: #dc2626 !important;
+          background-color: #B80A0A !important;
+          border-color: rgba(225, 29, 46, 0.72) !important;
       }
 
       /* Modal de Formulario (Crear / Editar Copy) */
@@ -404,27 +399,30 @@
       }
 
       .modal-input, .modal-textarea {
-          background: var(--input-bg);
-          border: 1px solid var(--glass-border);
-          border-radius: 12px;
+          background: var(--surface-recessed);
+          border: 1px solid var(--border-default);
+          border-radius: 8px;
           padding: 0.75rem 1rem;
-          color: var(--text-primary);
-          font-family: 'Poppins', sans-serif;
+          color: var(--text-white);
+          font-family: var(--font-base);
           font-size: 0.95rem;
           outline: none;
-          transition: all 0.3s ease;
+          box-shadow: var(--surface-specular);
+          transition: border-color var(--duration-micro) ease,
+                      box-shadow var(--duration-micro) ease;
           width: 100%;
       }
 
       .modal-input:focus, .modal-textarea:focus {
-          border-color: var(--primary-color);
-          box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+          border-color: var(--accent-crimson-border);
+          box-shadow: var(--surface-specular), 0 0 0 2px var(--accent-crimson-tint);
       }
 
       .modal-textarea {
           resize: vertical;
           min-height: 120px;
           line-height: 1.5;
+          font-family: var(--font-mono);
       }
 
       .modal-help-text {
@@ -464,9 +462,9 @@
         
         <nav class="footer-nav">
             <a href="../index.html"><i class='bx bx-calculator'></i> Calculadora</a>
+            <a href="index.html" class="active"><i class='bx bx-copy-alt'></i> Copys Rápidos</a>
             <a href="../etl/index.html"><i class='bx bx-table'></i> Procesador ETL</a>
             <a href="../parent-child/index.html"><i class='bx bx-transfer-alt'></i> Parent-Child</a>
-            <a href="index.html" class="active"><i class='bx bx-copy-alt'></i> Copys Rápidos</a>
         </nav>
     </div>
     

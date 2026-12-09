@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formateador Parent-Child - Gamer Lab</title>
     <!-- Favicon reuse from parent -->
-    <link rel="icon" type="image/webp" href="../assets/Icon-excel.png">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon-parent-child.svg">
     <!-- Base styles from parent -->
     <link rel="stylesheet" href="../style.css">
     <!-- Specific styles for Parent-Child -->
@@ -52,14 +52,33 @@
                 </div>
                 <div class="date-input-group">
                     <input type="text" id="child-date-input" class="date-input" placeholder="D/M/YYYY">
-                    <button type="button" id="reset-date-btn" class="pill-btn" title="Recalcular fecha automática según la regla">+1m +1d -17a</button>
+                    <div class="date-presets" role="group" aria-label="Atajos de fecha">
+                        <button type="button" class="pill-btn date-preset-btn" data-days="4" title="Hoy + 4 días (-18 años)">+4 d</button>
+                        <button type="button" class="pill-btn date-preset-btn" data-days="15" title="Hoy + 15 días (-18 años)">+15 d</button>
+                        <button type="button" class="pill-btn date-preset-btn active" data-days="30" title="Hoy + 30 días (-18 años)">+30 d</button>
+                    </div>
                 </div>
                 <div class="date-hint">
-                    Regla automática: 1 día más, 1 mes más y 17 años atrás (ej: 7/12/2008). Puedes editarla si lo requieres.
+                    Selecciona +4 d, +15 d o +30 d desde hoy (calcula el cambio de año automático). Puedes editarla manualmente si lo requieres.
                 </div>
             </div>
 
-            <textarea id="raw-data" placeholder="Pega aquí las filas de Excel o texto (Columna 1: Correo, Columna 2: Contraseña)...&#10;Ejemplo:&#10;zouakaleah7196@outlook.com | hcyfsvrud7&#10;mihran4107021992@outlook.com | uukcfynyq2" rows="10"></textarea>
+            <div class="pc-input-grid">
+                <div class="pc-input-col pc-accounts-col">
+                    <div class="input-col-header">
+                        <label for="raw-data"><i class='bx bx-list-ul'></i> Cuentas (Correo y Contraseña)</label>
+                    </div>
+                    <textarea id="raw-data" placeholder="Pega aquí las filas de Excel o texto (Columna 1: Correo, Columna 2: Contraseña)...&#10;Ejemplo:&#10;zouakaleah7196@outlook.com | hcyfsvrud7&#10;mihran4107021992@outlook.com | uukcfynyq2" rows="10"></textarea>
+                </div>
+
+                <div class="pc-input-col pc-passwords-col">
+                    <div class="input-col-header">
+                        <label for="password-stack"><i class='bx bx-key'></i> Contraseñas</label>
+                        <span id="stack-counter" class="stack-badge" title="Contraseñas disponibles en el cartucho">0</span>
+                    </div>
+                    <textarea id="password-stack" placeholder="Pega aquí las contraseñas en columna...&#10;pass1234&#10;pass5678" rows="10"></textarea>
+                </div>
+            </div>
 
             <div class="action-row">
                 <button id="process-btn" class="primary-btn btn-block">
@@ -81,7 +100,27 @@
                 </span>
             </div>
 
-            <textarea id="output-text" placeholder="El texto formateado aparecerá aquí listo para ser copiado..." rows="12" readonly></textarea>
+            <div class="pc-output-grid">
+                <textarea id="output-text" placeholder="El texto formateado aparecerá aquí listo para ser copiado..." rows="12" readonly></textarea>
+
+                <div class="pc-cache-col" aria-label="Caché en uso">
+                    <div class="cache-box-item">
+                        <div class="input-col-header">
+                            <label for="cached-emails"><i class='bx bx-envelope'></i> Correos en uso</label>
+                            <span id="cached-emails-count" class="stack-badge empty" title="Correos vinculados al resultado actual">0</span>
+                        </div>
+                        <textarea id="cached-emails" placeholder="Sin correos en caché..." readonly></textarea>
+                    </div>
+
+                    <div class="cache-box-item">
+                        <div class="input-col-header">
+                            <label for="cached-passwords"><i class='bx bx-shield-quarter'></i> Claves en uso</label>
+                            <span id="cached-passwords-count" class="stack-badge empty" title="Contraseñas usadas en el resultado actual">0</span>
+                        </div>
+                        <textarea id="cached-passwords" placeholder="Sin claves en caché..." readonly></textarea>
+                    </div>
+                </div>
+            </div>
 
             <button id="copy-btn" class="primary-btn btn-block copy-result-btn" style="display: none;">
                 <i class='bx bx-copy'></i> Copiar Resultado al Portapapeles
@@ -92,9 +131,9 @@
 
         <nav class="footer-nav">
             <a href="../index.html"><i class='bx bx-calculator'></i> Calculadora</a>
+            <a href="../copies/index.html"><i class='bx bx-copy-alt'></i> Copys Rápidos</a>
             <a href="../etl/index.html"><i class='bx bx-table'></i> Procesador ETL</a>
             <a href="index.html" class="active"><i class='bx bx-transfer-alt'></i> Parent-Child</a>
-            <a href="../copies/index.html"><i class='bx bx-copy-alt'></i> Copys Rápidos</a>
         </nav>
     </div>
 

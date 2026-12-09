@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <clipPath id="tile"><rect width="32" height="32" rx="8"/></clipPath>
+    <linearGradient id="rail" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#D60B0B" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#E11D2E"/>
+      <stop offset="100%" stop-color="#D60B0B" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="32" height="32" fill="#0B0B0D"/>
+    <rect width="32" height="2" fill="url(#rail)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+  <g transform="translate(4 4)">
+    <path fill="#E11D2E" d="M15 11.5L21 7.5 15 3.5v3H4v2h11v3z"/>
+    <path fill="#FFFFFF" d="M9 12.5L3 16.5l6 4v-3h11v-2H9v-3z"/>
+  </g>
+</svg>
