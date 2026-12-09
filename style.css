@@ -442,24 +442,28 @@ input[type="number"]:read-only {
     font-weight: 600;
 }
 
-/* Custom Scrollbar Global */
+/* Custom Scrollbar Global (thumb fino de 6px + borde transparente de 6px para mayor separación del borde) */
 ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 18px;
+    height: 18px;
 }
 ::-webkit-scrollbar-track {
-    background: var(--surface-recessed);
-    border-radius: 999px;
+    background: transparent;
+    margin: 9px;
 }
 ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.18);
+    background-color: rgba(255, 255, 255, 0.2);
     border-radius: 999px;
-    border: 2px solid transparent;
+    border: 6px solid transparent;
     background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--accent-crimson);
+    background-color: var(--accent-crimson);
+    border: 6px solid transparent;
     background-clip: padding-box;
+}
+::-webkit-scrollbar-corner {
+    background: transparent;
 }
 
 /* Standardized Footer Navigation */

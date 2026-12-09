@@ -109,34 +109,6 @@ textarea::placeholder {
     font-family: var(--font-base);
 }
 
-/* Custom Scrollbar for Textarea and Table Container */
-textarea::-webkit-scrollbar,
-.table-container::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-}
-textarea::-webkit-scrollbar-track,
-.table-container::-webkit-scrollbar-track {
-    background: var(--surface-deep-focus);
-    border-radius: 999px;
-}
-textarea::-webkit-scrollbar-thumb,
-.table-container::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.18);
-    border-radius: 999px;
-    border: 2px solid transparent;
-    background-clip: padding-box;
-}
-textarea::-webkit-scrollbar-thumb:hover,
-.table-container::-webkit-scrollbar-thumb:hover {
-    background: var(--accent-crimson);
-    background-clip: padding-box;
-}
-textarea::-webkit-scrollbar-corner,
-.table-container::-webkit-scrollbar-corner {
-    background: transparent;
-}
-
 /* Botones de acción */
 .btn-block {
     width: 100%;
